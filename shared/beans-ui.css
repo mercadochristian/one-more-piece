@@ -1,4 +1,4 @@
-/* Native host adapters for Beans Soft. Canonical snapshots live in beans-tokens.css and beans-components.css. */
+/* Puzzle club host theme and native Beans adapters. Canonical snapshots remain unchanged. */
 @font-face {
   font-family: Geist;
   src: url("assets/fonts/geist-sans.woff2") format("woff2");
@@ -7,6 +7,27 @@
   font-display: swap;
 }
 :root {
+  /* The host owns this warm palette; reusable Beans snapshots stay upstream-compatible. */
+  --r-canvas: #f7f3ea;
+  --r-surface: #fffdf8;
+  --r-subtle: #eee8dc;
+  --r-ink: #302d28;
+  --r-muted: #71685d;
+  --r-line: #dcd4c6;
+  --r-control-line: #918474;
+  --r-action: #a0442b;
+  --r-action-hover: #83341f;
+  --r-on-action: #fffdf8;
+  --r-feature: #f6e4d8;
+  --r-on-feature: #753521;
+  --r-focus: #a0442b;
+  --r-shadow: 0 4px 16px rgb(52 40 24 / 5%);
+  --r-shadow-hover: 0 12px 28px rgb(52 40 24 / 10%);
+  --club-peach: #f0d2bb;
+  --club-sage: #dce4d5;
+  --club-lilac: #e4def0;
+  --club-cover-ink: #484236;
+  --club-tile: #fff9ee;
   --bg: var(--r-canvas);
   --surface: var(--r-surface);
   --line: var(--r-line);
@@ -23,6 +44,24 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
+  --r-canvas: #211f1b;
+  --r-surface: #2b2822;
+  --r-subtle: #373229;
+  --r-ink: #f4ecdf;
+  --r-muted: #bdb2a1;
+  --r-line: #51493c;
+  --r-control-line: #948773;
+  --r-action: #e8ae8b;
+  --r-action-hover: #f1c5a8;
+  --r-on-action: #362317;
+  --r-feature: #4d362a;
+  --r-on-feature: #f5c5a4;
+  --r-focus: #efb795;
+  --r-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+  --r-shadow-hover: 0 12px 28px rgb(0 0 0 / 20%);
+  --club-peach: #d8b598;
+  --club-sage: #b9c6aa;
+  --club-lilac: #c2b5d3;
   --accent: var(--r-focus);
   --coral: #f39e92;
   --blue: #9abfed;
@@ -36,6 +75,10 @@ main {
 h2,
 h3 {
   font-weight: 600;
+}
+/* Theme changes update button foreground and background together to preserve contrast. */
+.r-button--primary {
+  transition: transform var(--r-motion-press) var(--r-ease-out);
 }
 h1 {
   font-weight: 600;
@@ -54,6 +97,13 @@ h1 {
 }
 .masthead {
   padding-bottom: var(--r-space-6);
+}
+.game-description {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 52ch;
+  margin-top: 12px;
 }
 .game-breadcrumb {
   margin-bottom: var(--r-space-6);
@@ -121,9 +171,6 @@ input:focus-visible {
 input[type="checkbox"]:focus-visible {
   outline: 2px solid var(--r-focus);
   outline-offset: 2px;
-}
-.cover-card {
-  border-radius: var(--r-radius-control);
 }
 dialog,
 .win-dialog,
