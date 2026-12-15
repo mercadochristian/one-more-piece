@@ -293,6 +293,19 @@
   font-weight: 550;
   font-variant-numeric: tabular-nums;
 }
+.answer-label {
+  display: grid;
+}
+.answer-label p {
+  grid-area: 2 / 1;
+}
+#selection-limit {
+  color: var(--accent);
+  font-weight: 600;
+}
+#selection-limit:not(:empty) + #selection-count {
+  visibility: hidden;
+}
 .answer-entry p {
   color: var(--muted);
   font-size: 12px;

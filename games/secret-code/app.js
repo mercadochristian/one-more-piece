@@ -47,7 +47,8 @@
     Diamond: '<path d="m10 1 9 9-9 9-9-9Z"/>'
   };
   function tell(message, kind = '') {
-    $('feedback').textContent = message;
+    $('selection-limit').textContent = kind === 'limit' ? message : '';
+    $('feedback').textContent = kind === 'limit' ? '' : message;
     $('feedback').dataset.kind = kind;
   }
   function stopTimer() {
@@ -113,7 +114,7 @@
     Beans.react('select');
     if (selected.has(letter)) { selected.delete(letter); sound('deselect'); }
     else if (selected.size < 4) { selected.add(letter); sound('select'); }
-    else { tell('Four cards are selected. Deselect one before choosing another.'); return; }
+    else { tell('Deselect 1', 'limit'); return; }
     updateSelection();
     tell(deadline ? 'Buzzer running. Submit your code before time runs out.' : 'Your selected letters form the code. Submit when you’re ready.');
   }
